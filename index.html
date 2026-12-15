@@ -505,7 +505,7 @@ grouped.get(item.c).push(isOther(item)?[...pathItems(item).slice(0,-1).map(x=>x.
 for(const {c,value} of customPhenotypes){if(!grouped.has(c))grouped.set(c,[]);grouped.get(c).push(value)}
 return grouped;
 }
-function indications(){return [...groupedPhenotypes()].map(([c,v])=>c+": "+v.join("; ")).join("\n")}
+function indications(){return [...groupedPhenotypes()].map(([c,v])=>c+":\n"+v.join("\n")).join("\n\n")}
 function emailText(){return "Dear PreventionGenetics team,\n\nPlease find the clinical indications below.\n\n"+indications()+"\n\nKind regards,"}
 
 
